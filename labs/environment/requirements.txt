@@ -1,0 +1,22 @@
+# Big Data Analytics course image (as of December 2026).
+# Delta Lake 4.4.x supports Spark 4.0–4.2 but not 4.3 yet, so PySpark stays on the 4.2 line.
+pyspark>=4.2.0,<4.3
+delta-spark==4.4.1
+
+# Single-node engines and formats
+duckdb>=2.0.1,<2.1          # 2.0 LTS line; the delta extension is installed in the image
+polars>=1.30
+pandas>=2.2,<3        # PySpark 4.2 does not fully support pandas 3 yet (FutureWarning)
+pyarrow>=18
+
+# Measurements and notebooks
+psutil
+jupyterlab
+ipykernel
+matplotlib
+
+# L5: experiment tracking
+mlflow>=3
+
+# L6: econometrics (comparison with distributed OLS)
+statsmodels>=0.14

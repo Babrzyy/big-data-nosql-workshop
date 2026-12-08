@@ -1,0 +1,42 @@
+// GitHub Codespaces looks for its configuration in .devcontainer, so this file lives here.
+// The full environment definition (Dockerfile, packages, scripts) is in labs/environment.
+{
+  "name": "Big Data Analytics: PySpark 4.2, Delta Lake, DuckDB",
+  "build": {
+    "dockerfile": "../labs/environment/Dockerfile",
+    "context": "../labs/environment"
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [4040, 4041, 5000, 8888],
+  "portsAttributes": {
+    "4040": { "label": "Spark UI", "onAutoForward": "notify" },
+    "4041": { "label": "Spark UI (second session)", "onAutoForward": "silent" },
+    "5000": { "label": "MLflow UI", "onAutoForward": "notify" },
+    "8888": { "label": "JupyterLab", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "bash labs/environment/post_create.sh",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["labs/README.md"]
+    },
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "jupyter.notebookFileRoot": "${fileDirname}",
+        // The image also has a system Python 3.11 without the course packages: hide it from the kernel picker.
+        "jupyter.kernels.excludePythonEnvironments": ["/usr/bin/python3", "/bin/python3", "/usr/bin/python3.11"],
+        "python.terminal.activateEnvironment": false
+      }
+    }
+  }
+}

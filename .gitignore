@@ -1,0 +1,22 @@
+# Lab data and outputs (downloaded or created locally)
+labs/data/*
+!labs/data/README.md
+labs/tables/
+labs/test-logs/
+**/results/
+**/logs/
+spark-warehouse/
+metastore_db/
+derby.log
+mlruns/
+mlartifacts/
+labs/mlflow.db
+
+# Python and notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# System
+.DS_Store
